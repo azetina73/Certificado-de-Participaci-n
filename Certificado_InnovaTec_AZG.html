@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificado de Participación · InnovaTec · AZG Consulting</title>
+<style>
+  :root {
+    --navy:  #1B2A4A;
+    --gold:  #C9A84C;
+    --teal:  #1A7A8A;
+    --coral: #E05D44;
+    --cream: #F7F5F0;
+    --gray:  #64748B;
+    --light: #E2E8F0;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+  header { background: var(--navy); }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; max-width: 1000px; margin: 0 auto;
+  }
+  .logo { display: flex; flex-direction: column; }
+  .logo-main { font-size: 26px; font-weight: 900; color: var(--gold); letter-spacing: 2px; }
+  .logo-sub  { font-size: 9px; color: #ccc; letter-spacing: 4px; margin-top: 1px; }
+  .header-title { text-align: right; }
+  .header-title h1 { font-size: 18px; font-weight: 700; color: var(--white); line-height: 1.2; }
+  .header-title p { font-size: 10px; color: var(--gold); margin-top: 3px; letter-spacing: 1px; }
+  .gold-bar { height: 5px; background: var(--gold); }
+
+  main { max-width: 1000px; margin: 0 auto; padding: 30px 20px 60px; }
+
+  .intro-card {
+    background: var(--navy); border-radius: 14px;
+    padding: 26px 30px; margin-bottom: 24px; color: var(--white);
+    text-align: center;
+  }
+  .intro-card h2 { font-size: 22px; color: var(--gold); margin-bottom: 8px; }
+  .intro-card p  { font-size: 14px; color: #ccc; line-height: 1.6; max-width: 640px; margin: 0 auto; }
+
+  .input-section {
+    background: var(--white); border-radius: 14px;
+    padding: 26px 30px; margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    text-align: center;
+  }
+  .input-section label {
+    display: block; font-size: 13px; font-weight: 700;
+    color: var(--gray); letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .input-section input {
+    width: 100%; max-width: 460px;
+    padding: 14px 18px; font-size: 18px;
+    border: 2px solid var(--light); border-radius: 10px;
+    text-align: center; color: var(--navy); font-weight: 600;
+    outline: none; transition: border-color .2s;
+  }
+  .input-section input:focus { border-color: var(--teal); }
+
+  .btn-row { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+  .btn {
+    padding: 13px 26px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--navy); color: var(--white); }
+  .btn-primary:hover { background: var(--teal); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { opacity: .88; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ── CERTIFICATE PREVIEW ── */
+  .cert-wrap { display: flex; justify-content: center; margin-top: 10px; }
+  #certificate {
+    width: 900px; max-width: 100%;
+    aspect-ratio: 1.414 / 1;
+    background: var(--white);
+    position: relative;
+    box-shadow: 0 6px 30px rgba(0,0,0,.15);
+    overflow: hidden;
+  }
+  /* decorative corners */
+  .cert-border {
+    position: absolute; inset: 18px;
+    border: 2px solid var(--gold);
+  }
+  .cert-border::before {
+    content: ''; position: absolute; inset: 6px;
+    border: 1px solid var(--navy);
+    opacity: .25;
+  }
+  .cert-corner {
+    position: absolute; width: 60px; height: 60px;
+    border-color: var(--navy);
+  }
+  .c-tl { top: 8px; left: 8px; border-top: 4px solid var(--navy); border-left: 4px solid var(--navy); }
+  .c-tr { top: 8px; right: 8px; border-top: 4px solid var(--navy); border-right: 4px solid var(--navy); }
+  .c-bl { bottom: 8px; left: 8px; border-bottom: 4px solid var(--navy); border-left: 4px solid var(--navy); }
+  .c-br { bottom: 8px; right: 8px; border-bottom: 4px solid var(--navy); border-right: 4px solid var(--navy); }
+
+  .cert-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 5% 8% 3%;
+    text-align: center;
+  }
+
+  .cert-org-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 22px; margin-bottom: 2%;
+    font-size: 11px; color: var(--gray); font-weight: 600;
+  }
+  .cert-org-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .cert-org-item .org-logo {
+    font-weight: 900; font-size: 15px; letter-spacing: 1px;
+  }
+  .org-ieee { color: #00629B; }
+  .org-uip  { color: #6B2C91; }
+  .org-azg  { color: var(--gold); }
+  .cert-org-divider { width: 1px; height: 30px; background: var(--light); }
+
+  .cert-title {
+    font-size: 30px; font-weight: 900; color: var(--navy);
+    letter-spacing: 3px; margin-top: 1%;
+    font-family: 'Georgia', serif;
+  }
+  .cert-subtitle {
+    font-size: 12px; color: var(--gold); font-weight: 700;
+    letter-spacing: 3px; margin-top: 4px; text-transform: uppercase;
+  }
+  .cert-otorga {
+    font-size: 13px; color: var(--gray); margin-top: 4%;
+  }
+  .cert-name {
+    font-size: 40px; font-weight: 700; color: var(--navy);
+    font-family: 'Georgia', serif; font-style: italic;
+    margin: 1.5% 0; padding: 0 4%;
+    border-bottom: 2px solid var(--gold);
+    min-width: 50%; line-height: 1.1;
+  }
+  .cert-body {
+    font-size: 13.5px; color: var(--navy); line-height: 1.6;
+    max-width: 80%; margin-top: 2%;
+  }
+  .cert-body b { color: var(--teal); }
+  .cert-event {
+    font-size: 13px; color: var(--gray); margin-top: 2%;
+    font-style: italic;
+  }
+
+  .cert-footer {
+    display: flex; justify-content: space-around; align-items: flex-end;
+    width: 100%; margin-top: auto; padding: 0 4%;
+  }
+  .cert-sign { text-align: center; }
+  .cert-sign .sign-line {
+    width: 180px; border-top: 1.5px solid var(--navy);
+    margin-bottom: 4px;
+  }
+  .cert-sign .sign-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .cert-sign .sign-role { font-size: 10px; color: var(--gray); }
+
+  .cert-seal {
+    width: 74px; height: 74px; border-radius: 50%;
+    background: var(--navy);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--gold); flex-shrink: 0;
+    border: 3px solid var(--gold);
+  }
+  .cert-seal .seal-azg { font-size: 17px; font-weight: 900; letter-spacing: 1px; line-height: 1; }
+  .cert-seal .seal-sub { font-size: 6px; letter-spacing: 1.5px; margin-top: 2px; }
+  .cert-seal .seal-yr  { font-size: 8px; color: var(--white); margin-top: 3px; }
+
+  .cert-date { font-size: 11px; color: var(--gray); margin-top: 2%; }
+
+  .placeholder-name { color: var(--light) !important; }
+
+  .note {
+    text-align: center; font-size: 12px; color: var(--gray);
+    margin-top: 18px; line-height: 1.5;
+  }
+
+  footer {
+    background: var(--navy); color: rgba(255,255,255,.5);
+    text-align: center; padding: 16px; font-size: 11px; letter-spacing: 1px;
+  }
+  footer span { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .header-top { flex-direction: column; gap: 10px; text-align: center; }
+    .header-title { text-align: center; }
+    .cert-title { font-size: 20px; letter-spacing: 1px; }
+    .cert-name { font-size: 24px; }
+    .cert-body { font-size: 9px; }
+    .cert-org-row { font-size: 7px; gap: 10px; }
+    .cert-seal { width: 44px; height: 44px; }
+    .cert-sign .sign-line { width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <span class="logo-main">AZG</span>
+      <span class="logo-sub">CONSULTING</span>
+    </div>
+    <div class="header-title">
+      <h1>Certificado de Participación</h1>
+      <p>INNOVATEC · CONGRESO NACIONAL RAMAS ESTUDIANTILES IEEE</p>
+    </div>
+  </div>
+  <div class="gold-bar"></div>
+</header>
+
+<main>
+  <div class="intro-card">
+    <h2>🎓 ¡Gracias por participar!</h2>
+    <p>Genera tu certificado del taller de Finanzas Personales. Solo escribe tu nombre completo, descárgalo en PDF y compártelo en tus redes. ¡Etiquétame para celebrar tu paso hacia el bienestar financiero!</p>
+  </div>
+
+  <div class="input-section">
+    <label for="nameInput">ESCRIBE TU NOMBRE COMPLETO</label>
+    <input type="text" id="nameInput" placeholder="Ej: María González Pérez" oninput="updateName()" autocomplete="name">
+    <div class="btn-row">
+      <button class="btn btn-gold" id="downloadBtn" onclick="downloadPDF()" disabled>📄 Descargar mi Certificado (PDF)</button>
+    </div>
+  </div>
+
+  <div class="cert-wrap">
+    <div id="certificate">
+      <div class="cert-border"></div>
+      <div class="cert-corner c-tl"></div>
+      <div class="cert-corner c-tr"></div>
+      <div class="cert-corner c-bl"></div>
+      <div class="cert-corner c-br"></div>
+
+      <div class="cert-inner">
+        <div class="cert-org-row">
+          <div class="cert-org-item">
+            <span class="org-logo org-ieee">IEEE</span>
+            <span>Panama Section</span>
+          </div>
+          <div class="cert-org-divider"></div>
+          <div class="cert-org-item">
+            <span class="org-logo org-uip">UIP</span>
+            <span>Univ. Interamericana de Panamá</span>
+          </div>
+          <div class="cert-org-divider"></div>
+          <div class="cert-org-item">
+            <span class="org-logo org-azg">AZG</span>
+            <span>Consulting</span>
+          </div>
+        </div>
+
+        <div class="cert-title">CERTIFICADO</div>
+        <div class="cert-subtitle">de Participación</div>
+
+        <div class="cert-otorga">Otorgado a:</div>
+        <div class="cert-name placeholder-name" id="certName">Tu Nombre Aquí</div>
+
+        <div class="cert-body">
+          Por su participación en el taller <b>"Finanzas Personales: Toma el control de tu dinero"</b>,
+          impartido en el marco de <b>InnovaTec — Congreso Nacional de Ramas Estudiantiles IEEE</b>.
+        </div>
+        <div class="cert-event">Universidad Interamericana de Panamá · 2026</div>
+
+        <div class="cert-footer">
+          <div class="cert-sign">
+            <div class="sign-line"></div>
+            <div class="sign-name">Alejandro Zetina</div>
+            <div class="sign-role">Facilitador · AZG Consulting</div>
+          </div>
+          <div class="cert-seal">
+            <span class="seal-azg">AZG</span>
+            <span class="seal-sub">CONSULTING</span>
+            <span class="seal-yr">2026</span>
+          </div>
+          <div class="cert-sign">
+            <div class="sign-line"></div>
+            <div class="sign-name">InnovaTec</div>
+            <div class="sign-role">Congreso Nacional IEEE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">
+    💡 Escribe tu nombre arriba y el certificado se actualizará automáticamente.<br>
+    Luego presiona "Descargar" para guardarlo en PDF y publicarlo. <b>No olvides seguir a @azg.consulting</b>
+  </p>
+</main>
+
+<footer>
+  Un obsequio de <span>AZG Consulting</span> · Alejandro Zetina · Ciudad de Panamá · AZGCONSULTING.COM
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function updateName() {
+  const val = document.getElementById('nameInput').value.trim();
+  const certName = document.getElementById('certName');
+  const btn = document.getElementById('downloadBtn');
+  if (val.length > 0) {
+    certName.textContent = val;
+    certName.classList.remove('placeholder-name');
+    btn.disabled = false;
+  } else {
+    certName.textContent = 'Tu Nombre Aquí';
+    certName.classList.add('placeholder-name');
+    btn.disabled = true;
+  }
+}
+
+async function downloadPDF() {
+  const btn = document.getElementById('downloadBtn');
+  const original = btn.textContent;
+  const name = document.getElementById('nameInput').value.trim();
+
+  // If the PDF libraries loaded, use them for a clean landscape PDF
+  const libsReady = (typeof html2canvas !== 'undefined') && (typeof window.jspdf !== 'undefined');
+
+  if (libsReady) {
+    btn.textContent = '⏳ Generando...';
+    btn.disabled = true;
+    const cert = document.getElementById('certificate');
+    try {
+      const canvas = await html2canvas(cert, { scale: 3, useCORS: true, backgroundColor: '#FFFFFF' });
+      const imgData = canvas.toDataURL('image/png');
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: [canvas.width, canvas.height] });
+      pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+      pdf.save(`Certificado_InnovaTec_${name.replace(/\s+/g,'_')}.pdf`);
+      btn.textContent = original;
+      btn.disabled = false;
+      return;
+    } catch (e) {
+      console.error('html2canvas fallo, usando impresión:', e);
+      // fall through to print
+    }
+  }
+
+  // Fallback: browser print dialog (user chooses "Guardar como PDF")
+  btn.textContent = original;
+  btn.disabled = false;
+  window.print();
+}
+</script>
+
+<style media="print">
+  /* Print only the certificate, hide everything else */
+  @page { size: landscape; margin: 0; }
+  header, main > .intro-card, main > .input-section, .note, footer { display: none !important; }
+  body { background: #fff !important; }
+  main { padding: 0 !important; max-width: 100% !important; }
+  .cert-wrap { margin: 0 !important; }
+  #certificate {
+    width: 100% !important; max-width: 100% !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+</style>
+</body>
+</html>
